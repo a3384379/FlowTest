@@ -34,6 +34,7 @@ RUN set -eux; \
         liblzo2-2 \
         libsodium23; \
     for package in \
+        'libc6=2.36-9+deb12u15' 'util-linux=2.38.1-5+deb12u4' \
         'apt=2.6.2' 'libapt-pkg6.0=2.6.2' \
         'libbrotli1=1.0.9-2+deb12u1' \
         'libpcre2-8-0=10.42-1+deb12u2' \

@@ -17,7 +17,7 @@ import { server } from '../test/server'
 import EnvironmentLabPage from './EnvironmentLabPage'
 
 const fixtureImage =
-  'cgr.dev/chainguard/nginx@sha256:0352063c168740414d8caf7cbcc2b386506dba82ba3955cfaee2b8582a1a93a8'
+  'cgr.dev/chainguard/nginx@sha256:a45414e612a82583b6a718c3cf439cc9326b787c7df102bb7e047cdb3b42113c'
 
 const template: EnvironmentTemplateVersion = {
   id: '00000000-0000-4000-8000-000000001001',
