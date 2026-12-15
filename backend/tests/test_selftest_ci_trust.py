@@ -251,7 +251,7 @@ def test_ci_uses_distinct_checkouts_and_only_public_upload_paths() -> None:
     assert "private" not in upload["with"]["path"]
     regression = yaml.safe_load((ROOT / ".github/workflows/full-regression.yml").read_text())
     trigger = regression.get("on", regression.get(True))
-    assert trigger["schedule"] == [{"cron": "0 3 * * 1"}]
+    assert trigger == {"workflow_dispatch": None}
 
 
 def test_finalizer_failure_cannot_be_hidden_by_a_preexisting_passed_summary(
