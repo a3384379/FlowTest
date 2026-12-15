@@ -73,7 +73,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     git fetch --depth 1 origin 6a43e3d5afddf4111da0f864bbc7cae5d7e95001; \
     git checkout --detach FETCH_HEAD; \
     test "$(git rev-parse HEAD)" = 6a43e3d5afddf4111da0f864bbc7cae5d7e95001; \
-    go get github.com/containerd/containerd/v2@v2.3.4 google.golang.org/grpc@v1.83.2 \
+    go get github.com/containerd/containerd/v2@v2.3.7 \
+        github.com/go-openapi/swag/yamlutils@v0.27.1 google.golang.org/grpc@v1.83.2 \
         github.com/go-jose/go-jose/v4@v4.1.6 github.com/klauspost/compress@v1.20.2 \
         golang.org/x/crypto@v0.58.0 \
         golang.org/x/net@v0.62.0; \
@@ -86,7 +87,7 @@ RUN --mount=type=cache,target=/go/pkg/mod \
         PREFIX=/out \
         ./hack/make.sh binary-daemon; \
     go version -m /out/bundles/binary-daemon/dockerd | grep -F 'go1.26.9'; \
-    go version -m /out/bundles/binary-daemon/dockerd | grep -F 'github.com/containerd/containerd/v2' | grep -F 'v2.3.4'; \
+    go version -m /out/bundles/binary-daemon/dockerd | grep -F 'github.com/containerd/containerd/v2' | grep -F 'v2.3.7'; \
     go version -m /out/bundles/binary-daemon/dockerd | grep -F 'google.golang.org/grpc' | grep -F 'v1.83.2'; \
     go version -m /out/bundles/binary-daemon/dockerd | grep -F 'golang.org/x/crypto' | grep -F 'v0.58.0'; \
     /out/bundles/binary-daemon/dockerd --version | grep -F 'Docker version 29.7.2'
@@ -98,10 +99,10 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     set -eux; \
     git init; \
     git remote add origin https://github.com/containerd/containerd.git; \
-    git fetch --depth 1 origin db8809540e1a7a9da5d518876894933ff55692ab; \
+    git fetch --depth 1 origin 6f589cf13dc01a5b493911355427e05b2ff005d7; \
     git checkout --detach FETCH_HEAD; \
-    test "$(git rev-parse HEAD)" = db8809540e1a7a9da5d518876894933ff55692ab; \
-    git tag v2.3.4; \
+    test "$(git rev-parse HEAD)" = 6f589cf13dc01a5b493911355427e05b2ff005d7; \
+    git tag v2.3.7; \
     go get \
         golang.org/x/sync@v0.24.0 \
         golang.org/x/text@v0.43.0 \
@@ -112,8 +113,8 @@ RUN --mount=type=cache,target=/go/pkg/mod \
     go mod download all; \
     go mod vendor; \
     make \
-        VERSION=v2.3.4 \
-        REVISION=db8809540e1a7a9da5d518876894933ff55692ab \
+        VERSION=v2.3.7 \
+        REVISION=6f589cf13dc01a5b493911355427e05b2ff005d7 \
         bin/containerd bin/ctr bin/containerd-shim-runc-v2; \
     go version -m bin/containerd | grep -F 'google.golang.org/grpc' | grep -F 'v1.83.2'; \
     go version -m bin/ctr | grep -F 'google.golang.org/grpc' | grep -F 'v1.83.2'; \
@@ -153,7 +154,9 @@ RUN set -eux; \
     ctr --version
 
 FROM ${FLOWTEST_ENVIRONMENT_DAEMON_BASE} AS environment-daemon
-RUN apk add --no-cache --upgrade 'pcre2>=10.49-r0' 'libexpat>=2.9.0-r0' \
+RUN apk add --no-cache --upgrade 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32' \
+    'libcrypto3>=3.5.10-r0' 'libssl3>=3.5.10-r0' 'openssl>=3.5.10-r0' \
+    'pcre2>=10.49-r0' 'libexpat>=2.9.0-r0' \
     'musl>=1.2.6-r3' 'musl-utils>=1.2.6-r3' 'zlib>=1.4-r0' \
     'brotli-libs>=1.2.1-r0' 'libcurl>=8.23.0-r0' \
     'openssh-client-common>=10.3_p1-r2' 'openssh-client-default>=10.3_p1-r2' \

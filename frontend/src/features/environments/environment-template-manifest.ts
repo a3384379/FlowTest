@@ -186,7 +186,7 @@ export function defaultEnvironmentService(name = 'web'): EnvironmentServiceDefin
   return {
     name,
     image:
-      'cgr.dev/chainguard/nginx@sha256:0352063c168740414d8caf7cbcc2b386506dba82ba3955cfaee2b8582a1a93a8',
+      'cgr.dev/chainguard/nginx@sha256:a45414e612a82583b6a718c3cf439cc9326b787c7df102bb7e047cdb3b42113c',
     internal_port: 8080,
     environment: [{ name: 'NGINX_PORT', value: '8080' }],
     depends_on: [],
