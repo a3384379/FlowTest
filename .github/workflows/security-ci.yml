@@ -81,10 +81,12 @@ jobs:
             docker image inspect "${image}" --format '{{.RepoTags}} {{.Id}} {{.Os}}/{{.Architecture}}'
           done
       - name: Prepare pinned environment fixture
+        id: fixture
         run: |
           docker pull cgr.dev/chainguard/nginx@sha256:0352063c168740414d8caf7cbcc2b386506dba82ba3955cfaee2b8582a1a93a8
           docker tag cgr.dev/chainguard/nginx@sha256:0352063c168740414d8caf7cbcc2b386506dba82ba3955cfaee2b8582a1a93a8 flowtest-environment-fixture:ci
       - name: Scan backend image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-backend:ci
@@ -94,6 +96,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan frontend image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-frontend:ci
@@ -103,6 +106,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan performance runner image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-performance:ci
@@ -112,6 +116,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan environment runner image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-environment:ci
@@ -121,6 +126,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan distributed runner image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-runner:ci
@@ -130,6 +136,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan environment daemon image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-environment-daemon:ci
@@ -139,6 +146,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan environment fixture image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-environment-fixture:ci
@@ -148,6 +156,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan mock target image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-mock-target:ci
@@ -157,6 +166,7 @@ jobs:
           grype-version: v0.116.1
           config: .grype.yaml
       - name: Scan Postgres WALG image
+        if: "!cancelled() && steps.fixture.outcome == 'success'"
         uses: anchore/scan-action@e1165082ffb1fe366ebaf02d8526e7c4989ea9d2 # v7.4.0
         with:
           image: flowtest-postgres-walg:17.11-v3.0.9-patched
